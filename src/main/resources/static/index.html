@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FoodBridge · Rescue surplus food, feed people</title>
+  <meta name="description" content="FoodBridge connects restaurants, hostels and events that have surplus food with NGOs who can pick it up before it goes to waste.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍱</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="logo">🍱</span> FoodBridge</a>
+    <nav>
+      <a href="#feed">Live food</a>
+      <a href="#donate">Donate</a>
+      <a href="#impact">Impact</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-text">
+      <p class="eyebrow">Zero Hunger · Zero Waste</p>
+      <h1>Surplus food has a few hours to live.<br><span>Let's get it to people who need it.</span></h1>
+      <p class="lead">Restaurants, hostels and events post leftover meals. Nearby NGOs claim them in one tap and pick them up before they expire.</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#donate">I have surplus food</a>
+        <a class="btn ghost" href="#feed">I'm an NGO, show me food</a>
+      </div>
+    </div>
+    <div class="stats" id="stats" aria-live="polite">
+      <div class="stat"><strong data-key="mealsRescued">0</strong><span>meals rescued</span></div>
+      <div class="stat"><strong data-key="mealsAvailable">0</strong><span>meals available now</span></div>
+      <div class="stat"><strong data-key="co2SavedKg">0</strong><span>kg CO₂e avoided</span></div>
+      <div class="stat"><strong data-key="donors">0</strong><span>donors</span></div>
+    </div>
+  </section>
+
+  <main>
+    <section id="feed" class="panel">
+      <div class="panel-head">
+        <h2>Live food near you</h2>
+        <span class="live-dot" title="Auto-refreshes every 15 seconds">live</span>
+      </div>
+      <form class="filters" id="filters" role="search">
+        <input type="search" id="q" placeholder="Search food or donor…" aria-label="Search">
+        <select id="area" aria-label="Area"><option value="">All areas</option></select>
+        <div class="chips" role="radiogroup" aria-label="Status">
+          <button type="button" class="chip active" data-status="AVAILABLE">Available</button>
+          <button type="button" class="chip" data-status="CLAIMED">Claimed</button>
+          <button type="button" class="chip" data-status="PICKED_UP">Rescued</button>
+          <button type="button" class="chip" data-status="EXPIRED">Expired</button>
+          <button type="button" class="chip" data-status="">All</button>
+        </div>
+      </form>
+      <div class="grid" id="listings"></div>
+      <p class="empty" id="empty" hidden>No listings match. Try another filter.</p>
+    </section>
+
+    <section id="donate" class="panel two-col">
+      <div>
+        <h2>Post surplus food</h2>
+        <p class="muted">Takes 30 seconds. NGOs nearby see it instantly.</p>
+        <form id="donateForm" class="form" novalidate>
+          <label>Your name / business
+            <input name="donorName" required maxlength="120" placeholder="e.g. Paradise Biryani House">
+          </label>
+          <div class="row">
+            <label>You are a
+              <select name="donorType" required>
+                <option value="RESTAURANT">Restaurant</option>
+                <option value="HOSTEL">Hostel / Mess</option>
+                <option value="EVENT">Event / Wedding</option>
+                <option value="BAKERY">Bakery</option>
+                <option value="HOUSEHOLD">Household</option>
+              </select>
+            </label>
+            <label>Area
+              <input name="area" required maxlength="80" placeholder="e.g. Madhapur" list="areaList">
+              <datalist id="areaList"></datalist>
+            </label>
+          </div>
+          <label>What food?
+            <input name="title" required maxlength="160" placeholder="e.g. Veg pulao and dal, packed">
+          </label>
+          <div class="row">
+            <label>Category
+              <select name="category" required>
+                <option value="VEG">Veg</option>
+                <option value="NON_VEG">Non-veg</option>
+                <option value="BAKERY">Bakery</option>
+                <option value="FRUITS">Fruits</option>
+                <option value="DRY">Dry rations</option>
+              </select>
+            </label>
+            <label>Meals (approx.)
+              <input name="meals" type="number" min="1" max="5000" required value="20">
+            </label>
+            <label>Safe for (hours)
+              <input name="hoursValid" type="number" min="1" max="48" required value="3">
+            </label>
+          </div>
+          <p class="form-error" id="donateError" role="alert"></p>
+          <button class="btn primary" type="submit">Post food</button>
+        </form>
+      </div>
+      <aside class="how">
+        <h3>How it works</h3>
+        <ol>
+          <li><b>Post</b> what's left and how long it stays fresh.</li>
+          <li><b>NGO claims</b> it. Only one NGO can win each listing, so no wasted trips.</li>
+          <li><b>Pickup</b> is confirmed and the meals count toward your impact.</li>
+          <li><b>Expired</b> listings drop off automatically when the time window ends.</li>
+        </ol>
+        <p class="tip">💡 Food safety: post only food that was stored properly and is within its safe window.</p>
+      </aside>
+    </section>
+
+    <section id="impact" class="panel two-col">
+      <div>
+        <h2>Top donors</h2>
+        <ol class="leaderboard" id="leaderboard"></ol>
+      </div>
+      <div>
+        <h2>Meals rescued by category</h2>
+        <div class="bars" id="categories"></div>
+        <h2 class="mt">By area</h2>
+        <table class="area-table">
+          <thead><tr><th>Area</th><th>Available</th><th>Rescued</th></tr></thead>
+          <tbody id="areas"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    FoodBridge · built with HTML5, CSS3, JavaScript, Java (Spring Boot) and SQL ·
+    <a href="/api/stats" target="_blank" rel="noopener">API</a>
+  </footer>
+
+  <dialog id="claimDialog">
+    <form method="dialog" id="claimForm" class="form">
+      <h3>Claim this food</h3>
+      <p class="muted" id="claimWhat"></p>
+      <label>NGO / volunteer group
+        <input name="ngoName" required maxlength="120" placeholder="e.g. Robin Hood Army">
+      </label>
+      <label>Contact phone
+        <input name="phone" required type="tel" pattern="[0-9+\- ]{7,20}" placeholder="e.g. 98765 43210">
+      </label>
+      <p class="form-error" id="claimError" role="alert"></p>
+      <div class="dialog-actions">
+        <button class="btn ghost" value="cancel" formnovalidate>Cancel</button>
+        <button class="btn primary" id="claimSubmit" value="default">Claim</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
