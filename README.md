@@ -4,7 +4,7 @@ Every day, restaurants, hostels and weddings throw away good food while people n
 
 **Live demo:** https://foodbridge-uheo.onrender.com (free tier: first load after idle takes ~30-60 s)
 
-**Tech:** HTML5 · CSS3 · JavaScript (vanilla) · Java 21 (Spring Boot 3) · SQL (H2 / PostgreSQL)
+**Tech:** HTML5 · CSS3 · JavaScript (vanilla) · Java 21 (Spring Boot 3) · SQL (H2 / PostgreSQL) · Python (analytics + concurrency test)
 
 ## Features
 
@@ -68,3 +68,17 @@ The repo contains a `Dockerfile` and `render.yaml`, so it deploys to Render (fre
 ## Future scope
 
 Map view with geolocation, SMS/WhatsApp alerts to NGOs in the same area, donor and NGO logins, photo upload, food-safety checklist before posting.
+
+## Python tools (`python/`)
+
+Standard library only, no installs needed.
+
+| Script | What it does |
+|---|---|
+| `impact_report.py [url]` | Pulls live data from the REST API and writes `impact_report.html`: rescue rate, median time to claim and to pickup, CO₂e, and a **waste-risk score per area** so NGOs know where to send volunteers |
+| `race_test.py [url] [n]` | Fires `n` simultaneous claims at one listing with threads and asserts exactly one wins (the rest get 409). Result: 20 claims → 1 won, 19 conflicts |
+
+```bash
+python python/impact_report.py https://foodbridge-uheo.onrender.com
+python python/race_test.py http://localhost:8080 20
+```
