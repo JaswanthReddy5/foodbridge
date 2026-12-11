@@ -2,6 +2,8 @@
 
 Every day, restaurants, hostels and weddings throw away good food while people nearby go hungry. **FoodBridge** connects the two: donors post leftover meals with a freshness window, nearby NGOs claim them in one tap, and the food is picked up before it expires.
 
+**Live demo:** https://foodbridge-uheo.onrender.com (free tier: first load after idle takes ~30-60 s)
+
 **Tech:** HTML5 · CSS3 · JavaScript (vanilla) · Java 21 (Spring Boot 3) · SQL (H2 / PostgreSQL)
 
 ## Features
